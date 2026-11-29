@@ -1,0 +1,8 @@
+model,threshold_type,threshold,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp
+Majority class,default 0.5,0.5,0.0,0.0,0.0,0.5,0.229,3698,0,1099,0
+Logistic regression,default 0.5,0.5,0.403,0.658,0.5,0.742,0.502,2626,1072,376,723
+Logistic regression,best F1 on validation,0.612,0.501,0.516,0.509,0.742,0.502,3134,564,532,567
+Random forest,default 0.5,0.5,0.407,0.603,0.486,0.737,0.495,2731,967,436,663
+Random forest,best F1 on validation,0.54,0.461,0.544,0.499,0.737,0.495,2999,699,501,598
+XGBoost,default 0.5,0.5,0.672,0.268,0.384,0.746,0.51,3554,144,804,295
+XGBoost,best F1 on validation,0.271,0.485,0.549,0.515,0.746,0.51,3058,640,496,603

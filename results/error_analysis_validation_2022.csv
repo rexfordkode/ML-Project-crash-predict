@@ -1,0 +1,6 @@
+model,split_by,group,rows,serious_fatal_pct,threshold,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp
+XGBoost,Person type,Cyclist,1856,14.2,0.271,0.415,0.205,0.275,0.656,0.276,1517,76,209,54
+XGBoost,Person type,Pedestrian,2941,28.4,0.271,0.493,0.657,0.563,0.75,0.567,1541,564,287,549
+XGBoost,Light condition,Dark,1699,35.7,0.271,0.515,0.782,0.621,0.758,0.622,647,446,132,474
+XGBoost,Light condition,Dawn/dusk,193,18.7,0.271,0.375,0.5,0.429,0.659,0.393,127,30,18,18
+XGBoost,Light condition,Daylight,2902,15.7,0.271,0.404,0.243,0.304,0.665,0.306,2282,164,345,111
