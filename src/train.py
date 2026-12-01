@@ -55,8 +55,9 @@ def main():
         "Random Forest": Pipeline([
             ("prep", make_preprocessor()),
             ("model", RandomForestClassifier(
-                n_estimators=300,
-                max_depth=10,
+                n_estimators=500,
+                max_depth=20,
+                min_samples_leaf=5,
                 class_weight="balanced",
                 random_state=SEED
             ))
@@ -65,9 +66,10 @@ def main():
         "XGBoost": Pipeline([
             ("prep", make_preprocessor()),
             ("model", XGBClassifier(
-                n_estimators=300,
-                max_depth=6,
-                learning_rate=0.05,
+                n_estimators=1000,
+                max_depth=4,
+                learning_rate=0.01,
+                scale_pos_weight=3,
                 random_state=SEED
             ))
         ])
