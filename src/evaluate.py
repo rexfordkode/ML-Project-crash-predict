@@ -16,6 +16,7 @@ from sklearn.metrics import (
     average_precision_score,
     confusion_matrix,
     f1_score,
+    precision_recall_curve,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -103,6 +104,29 @@ def compute_metrics(y_true, y_score, threshold=0.5):
         "pr_auc": pr_auc,
         "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp),
     }
+
+
+def best_f1_threshold(y_true, y_score):
+    """Threshold that gives the highest F1. Choose it on validation only."""
+    precision, recall, thresholds = precision_recall_curve(y_true, y_score)
+    f1 = 2 * precision * recall / np.clip(precision + recall, 1e-12, None)
+    best = np.argmax(f1[:-1])  # the last point has no threshold
+    return float(thresholds[best])
+
+
+def metrics_by_group(df, y_score, group_col, threshold):
+    """compute_metrics for each value of group_col (for error analysis)."""
+    rows = []
+    for group, idx in df.groupby(group_col).groups.items():
+        part = df.loc[idx]
+        scores = pd.Series(y_score, index=df.index).loc[idx]
+        rows.append({
+            "group": group,
+            "rows": len(part),
+            "serious_fatal_pct": round(100 * part["target"].mean(), 1),
+            **compute_metrics(part["target"], scores, threshold),
+        })
+    return pd.DataFrame(rows)
 
 
 def data_summary(df):
