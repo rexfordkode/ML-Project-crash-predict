@@ -63,12 +63,12 @@ def make_models(features):
             LogisticRegression(class_weight="balanced", max_iter=2000, random_state=SEED),
             features),
         "Random forest": make_pipeline(
-            RandomForestClassifier(n_estimators=300, max_depth=10,
+            RandomForestClassifier(n_estimators=500, max_depth=20, min_samples_leaf=5,
                                    class_weight="balanced", random_state=SEED),
             features),
         "XGBoost": make_pipeline(
-            XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.05,
-                          random_state=SEED),
+            XGBClassifier(n_estimators=1000, max_depth=4, learning_rate=0.01,
+                          scale_pos_weight=3, random_state=SEED),
             features),
     }
 
